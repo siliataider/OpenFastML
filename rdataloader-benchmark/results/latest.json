@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-14",
+  "root_version": "6.42.00",
+  "machine": "11th Gen Intel(R) Core(TM) i5-11500 @ 2.70GHz, 12 cores, 31 GB RAM",
+  "summary": "Training 2.2× faster with RDataLoader, no Parquet conversion",
+  "speedup": {
+    "min": 2.2,
+    "max": 2.2
+  },
+  "table": {
+    "columns": [
+      "workflow",
+      "trainings",
+      "mean training [s]",
+      "relative to RDataLoader"
+    ],
+    "rows": [
+      [
+        "Original: uproot + awkward + Parquet",
+        3,
+        7.5,
+        2.16
+      ],
+      [
+        "Root: RDataFrame + RDataLoader",
+        3,
+        3.5,
+        1.0
+      ]
+    ]
+  }
+}

@@ -1,2 +1,18 @@
 root  # always the latest ROOT from PyPI, no version pin
-# TODO: the other dependencies
+# The pins of the project's requirements.txt (TensorFlow 2.14 needs Python 3.9 to 3.11)
+numpy==1.26.4
+tensorflow==2.14.1
+keras==2.14.0
+keras-tuner==1.4.8
+# What the training of both workflows imports
+qkeras
+matplotlib  # also brings pyparsing, which qkeras imports without declaring it
+awkward
+uproot
+vector
+pyarrow<21  # newer pyarrow needs NumPy 2
+pandas
+scikit-learn
+scikit-image
+numba
+fastjet
