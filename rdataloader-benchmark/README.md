@@ -52,16 +52,16 @@ lists what the training imports. It adds `pyarrow<21`, because newer pyarrow nee
 
 ## Results
 
-Run on 2026-12-14 with ROOT 6.42.00 (`pip install root`), Python 3.11, TensorFlow 2.14.1, CPU only,
+Run on 2026-12-17 with ROOT 6.42.02 (`pip install root`), Python 3.11, TensorFlow 2.14.1, CPU only,
 11th Gen Intel Core i5-11500 (12 cores, 31 GB RAM), 3 trainings of 45 epochs per workflow:
 
 | Workflow | Mean training [s] | Relative to RDataLoader |
 |---|---|---|
-| Original: uproot + awkward + Parquet | 7.5 | 2.2× slower |
-| Root: RDataFrame + RDataLoader | 3.5 | 1× |
+| Original: uproot + awkward + Parquet | 7.1 | 2.4× slower |
+| Root: RDataFrame + RDataLoader | 3.0 | 1× |
 
-Training is 2.2× faster with RDataLoader, and the conversion to Parquet is not needed. The project's own
-README reports the same ratio for 100 trainings (600.5 s and 278.2 s).
+Training is 2.4× faster with RDataLoader, and the conversion to Parquet is not needed. The project's own
+README reports a similar ratio, 2.2×, for 100 trainings (600.5 s and 278.2 s).
 
 `import ROOT` with the pip wheel prints a warning that the distribution is in alpha stage, and
 `ERROR in cling::CIFactory::createCI(): cannot extract standard library include paths!`. TensorFlow
